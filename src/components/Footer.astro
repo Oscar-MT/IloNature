@@ -1,0 +1,105 @@
+---
+import { ArrowUpRight, Mail, MapPin } from '@lucide/astro';
+import BrandMark from './BrandMark.astro';
+import { contact } from '../data/products';
+
+interface Props {
+  /** Prefijo de los enlaces internos: '' en la portada, '/' en páginas como /catalogo/. */
+  home?: string;
+}
+
+const { home = '' } = Astro.props;
+const year = new Date().getFullYear();
+
+const explore = [
+  { href: `${home}#portada`, label: 'Inicio' },
+  { href: `${home}#nosotros`, label: 'Nuestra esencia' },
+  { href: `${home}#ubicacion`, label: 'Ubicación' },
+  { href: '/catalogo/', label: 'Catálogo' },
+  { href: `${home}#contacto`, label: 'Hacer un pedido' },
+];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href={`${home}#portada`} class="brand brand--footer" aria-label="Ilo Nature — Volver al inicio">
+          <BrandMark size={44} class="brand-mark" />
+          <span class="brand-word">ilo <em>nature</em></span>
+        </a>
+        <p>
+          Cosmética natural hecha a mano en Ilo, Moquegua. Pequeños lotes, ingredientes honestos
+          y el Pacífico siempre cerca.
+        </p>
+        <div class="footer-social">
+          <a
+            class="social-link"
+            href={contact.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ilo Nature en Instagram"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </a>
+          <a class="social-link" href={`mailto:${contact.email}`} aria-label="Escribir un correo a Ilo Nature">
+            <Mail size={17} stroke-width={1.8} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Explorar el sitio">
+        <h2 class="footer-title">Explora</h2>
+        <ul class="footer-links">
+          {explore.slice(0, 4).map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Contacto</h2>
+        <ul class="footer-links">
+          <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+          <li>
+            <a href={contact.instagram} target="_blank" rel="noopener noreferrer">
+              {contact.instagramHandle}
+              <ArrowUpRight size={13} stroke-width={1.8} aria-hidden="true" />
+            </a>
+          </li>
+          <li><span>Pedidos por correo o Instagram</span></li>
+          <li><span>Precios en soles (PEN)</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Visítanos</h2>
+        <ul class="footer-links footer-links--plain">
+          <li>
+            <MapPin size={15} stroke-width={1.8} aria-hidden="true" />
+            <span>{contact.address}</span>
+          </li>
+          <li>Lun a vie · 9:00 – 18:00</li>
+          <li>Sáb · 10:00 – 14:00</li>
+        </ul>
+        <a class="footer-map-link" href={contact.mapsUrl} target="_blank" rel="noopener noreferrer">
+          Ver en Google Maps
+          <ArrowUpRight size={14} stroke-width={1.8} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} Ilo Nature. Hecho con calma en Ilo, Perú.</p>
+      <p class="footer-credit">
+        Foto del puerto de Ilo: Ministerio de la Producción (dominio público).
+      </p>
+    </div>
+  </div>
+
+  <p class="footer-giant" aria-hidden="true">ilo nature</p>
+</footer>

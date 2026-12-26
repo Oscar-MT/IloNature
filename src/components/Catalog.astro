@@ -1,0 +1,154 @@
+---
+import { ArrowUpRight, MousePointerClick, Pause, Play, Sparkles } from '@lucide/astro';
+import ProductArt from './ProductArt.astro';
+import { contact, products } from '../data/products';
+
+const total = String(products.length).padStart(2, '0');
+
+const orderHref = (name: string, size: string, price: string) => {
+  const subject = encodeURIComponent(`Pedido Ilo Nature · ${name}`);
+  const body = encodeURIComponent(
+    `Hola, equipo Ilo Nature:\n\nMe gustaría pedir:\n• ${name} (${size}) — ${price}\n\n¿Me confirman disponibilidad, envío y forma de pago?\n\n¡Gracias!`
+  );
+  return `mailto:${contact.email}?subject=${subject}&body=${body}`;
+};
+---
+
+<section id="catalogo" class="catalog section" aria-labelledby="catalog-title">
+  <div class="container">
+    <div class="catalog-head">
+      <div class="catalog-heading">
+        <p class="eyebrow reveal">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          Catálogo · Edición 01
+        </p>
+        <h2 id="catalog-title" class="section-title reveal">
+          Rituales nacidos <em>entre el mar y el olivo.</em>
+        </h2>
+      </div>
+
+      <div class="catalog-aside">
+        <p class="catalog-lead reveal">
+          Seis fórmulas de autor, elaboradas a mano en lotes pequeños. Cada una nace de un
+          ingrediente del sur y de una necesidad real de la piel.
+        </p>
+        <div class="carousel-meta reveal">
+          <span class="carousel-status" data-carousel-status>Galería de productos</span>
+          <button
+            class="carousel-toggle"
+            type="button"
+            data-carousel-toggle
+            aria-pressed="false"
+            aria-label="Pausar recorrido automático"
+          >
+            <Pause class="icon-pause" size={13} fill="currentColor" stroke-width={0} aria-hidden="true" />
+            <Play class="icon-play" size={13} fill="currentColor" stroke-width={0} aria-hidden="true" />
+          </button>
+        </div>
+        <a class="catalog-all-link" href="/catalogo/">
+          Ver catálogo completo
+          <ArrowUpRight size={16} stroke-width={1.8} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+
+    <div class="carousel reveal" data-carousel data-duration="6000" aria-roledescription="carrusel" aria-label="Catálogo de productos Ilo Nature">
+      <div class="carousel-viewport" data-carousel-viewport tabindex="0">
+        <div class="carousel-track" data-carousel-track>
+          {
+            products.map((product, i) => (
+              <article
+                class="product-slide"
+                data-carousel-slide
+                data-index={i}
+                role="group"
+                aria-roledescription="producto"
+                aria-label={`${i + 1} de ${products.length}: ${product.name}`}
+              >
+                <div
+                  class:list={['product-visual', `product-visual--${product.overlay}`]}
+                  style={`--product-bg: ${product.background};`}
+                >
+                  <ProductArt variant={product.variant} labelLines={product.labelLines} />
+                  <span class="product-number" aria-hidden="true">{product.index}</span>
+                  {product.badge && (
+                    <span class="product-badge">
+                      <Sparkles size={13} stroke-width={1.7} aria-hidden="true" />
+                      {product.badge}
+                    </span>
+                  )}
+                </div>
+
+                <div class="product-info">
+                  <div class="product-topline">
+                    <span class="product-category">{product.category}</span>
+                    <span class="product-count">
+                      {product.index} <span>/ {total}</span>
+                    </span>
+                  </div>
+
+                  <h3 class="product-name">
+                    <a class="product-name-link" href={`/catalogo/${product.id}/`}>
+                      {product.name}
+                    </a>
+                  </h3>
+                  <p class="product-claim">{product.claim}</p>
+                  <p class="product-desc">{product.description}</p>
+
+                  <div class="product-notes">
+                    <span class="product-notes-label">Ingredientes clave</span>
+                    <ul class="product-notes-list">
+                      {product.ingredients.map((ingredient) => (
+                        <li>{ingredient}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div class="product-bottom">
+                    <div class="product-price">
+                      <strong>{product.price}</strong>
+                      <span>{product.size}</span>
+                    </div>
+                    <a
+                      class="btn btn-dark product-cta"
+                      href={orderHref(product.name, product.size, product.price)}
+                    >
+                      Pedir por correo
+                      <ArrowUpRight size={17} stroke-width={1.8} aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="carousel-tabs" data-carousel-tabs role="group" aria-label="Elegir producto del catálogo">
+        {
+          products.map((product, i) => (
+            <button
+              class:list={['carousel-tab', { 'is-active': i === 0 }]}
+              type="button"
+              data-carousel-tab
+              data-index={i}
+              aria-label={`Ver ${product.name}`}
+              aria-current={i === 0 ? 'true' : undefined}
+            >
+              <span class="carousel-tab-bar" aria-hidden="true">
+                <span class="carousel-tab-fill"></span>
+              </span>
+              <span class="carousel-tab-num">{product.index}</span>
+              <span class="carousel-tab-name">{product.shortName}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <p class="carousel-hint">
+        <MousePointerClick size={16} stroke-width={1.7} aria-hidden="true" />
+        Elige un número o desliza para explorar la colección.
+      </p>
+    </div>
+  </div>
+</section>

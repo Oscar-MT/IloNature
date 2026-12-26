@@ -1,0 +1,234 @@
+---
+import { ArrowUpRight, Check, RotateCcw, Search, Sparkles } from '@lucide/astro';
+import ProductArt from './ProductArt.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import {
+  parsePrice,
+  primaryCategory,
+  productCategories,
+  products,
+  whatsappLink,
+} from '../data/products';
+
+const total = products.length;
+const totalLabel = total === 1 ? 'producto' : 'productos';
+
+const categoryCounts = productCategories.map((name) => ({
+  name,
+  count: products.filter((product) => primaryCategory(product.category) === name).length,
+}));
+
+const orderMessage = (name: string, size: string, price: string): string =>
+  `Hola, Ilo Nature. Quisiera pedir: ${name} (${size}) — ${price}. ¿Me confirman disponibilidad y envío?`;
+
+const helpHref = whatsappLink(
+  'Hola, Ilo Nature. Quisiera una recomendación para elegir mis productos.'
+);
+---
+
+<section class="catalog-list" aria-labelledby="catalogo-title">
+  <div class="container">
+    <header class="catalog-list-head">
+      <div>
+        <p class="eyebrow reveal">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          Catálogo · Edición 01
+        </p>
+        <h1 id="catalogo-title" class="section-title reveal">
+          Todos nuestros rituales, <em>con su precio.</em>
+        </h1>
+      </div>
+      <div class="catalog-list-aside reveal">
+        <p class="catalog-lead">
+          Seis fórmulas de autor, elaboradas a mano en lotes pequeños en Ilo. Filtra por nombre,
+          categoría u orden para encontrar tu próximo ritual y pídelo directo por WhatsApp.
+        </p>
+        <p class="catalog-list-note">Precios en soles (PEN) · Envíos a Ilo y a todo el Perú</p>
+      </div>
+    </header>
+
+    <noscript>
+      <p class="catalog-nojs">
+        Los filtros necesitan JavaScript. Aquí debajo tienes el catálogo completo con sus precios
+        y el botón de WhatsApp de cada producto.
+      </p>
+    </noscript>
+
+    <div class="catalog-shop" data-catalog-directory>
+      <aside class="catalog-filters" aria-label="Filtros del catálogo">
+        <form class="filter-form" data-catalog-form>
+          <div class="filter-group filter-group--search">
+            <label class="filter-legend" for="catalog-search">Buscar por nombre</label>
+            <div class="filter-search">
+              <Search size={17} stroke-width={1.8} aria-hidden="true" />
+              <input
+                id="catalog-search"
+                type="search"
+                name="q"
+                placeholder="Ej. olivo, bruma, sal…"
+                autocomplete="off"
+                spellcheck="false"
+                data-filter-name
+              />
+            </div>
+          </div>
+
+          <fieldset class="filter-group">
+            <legend class="filter-legend">Ordenar por precio</legend>
+            <div class="filter-pills">
+              <label class="filter-option">
+                <input type="radio" name="sort" value="price-asc" />
+                <span>Menor a mayor</span>
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="sort" value="price-desc" />
+                <span>Mayor a menor</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend class="filter-legend">Orden alfabético</legend>
+            <div class="filter-pills">
+              <label class="filter-option">
+                <input type="radio" name="sort" value="name-asc" />
+                <span>A → Z</span>
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="sort" value="name-desc" />
+                <span>Z → A</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="filter-group filter-group--category">
+            <legend class="filter-legend">Categoría</legend>
+            <div class="filter-checks">
+              {
+                categoryCounts.map((category) => (
+                  <label class="filter-check">
+                    <input type="checkbox" name="category" value={category.name} />
+                    <span class="filter-check-box" aria-hidden="true">
+                      <Check size={12} stroke-width={2.6} />
+                    </span>
+                    <span class="filter-check-label">{category.name}</span>
+                    <span class="filter-check-count">{category.count}</span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <button class="filter-reset" type="button" data-catalog-reset>
+            <RotateCcw size={15} stroke-width={1.8} aria-hidden="true" />
+            Limpiar filtros
+          </button>
+        </form>
+
+        <div class="filter-help">
+          <span class="filter-help-icon" aria-hidden="true">
+            <WhatsAppIcon size={18} />
+          </span>
+          <p><strong>¿No sabes cuál elegir?</strong> Te ayudamos a armar tu ritual.</p>
+          <a class="filter-help-link" href={helpHref} target="_blank" rel="noopener noreferrer">
+            Escribir por WhatsApp
+            <ArrowUpRight size={14} stroke-width={1.8} aria-hidden="true" />
+          </a>
+        </div>
+      </aside>
+
+      <div class="catalog-results">
+        <div class="catalog-results-bar">
+          <p class="catalog-results-count" data-catalog-count aria-live="polite">
+            {total} {totalLabel}
+          </p>
+          <p class="catalog-results-hint">Hecho a mano · Lotes pequeños</p>
+        </div>
+
+        <div class="catalog-grid" data-catalog-grid>
+          {
+            products.map((product, i) => {
+              const href = whatsappLink(orderMessage(product.name, product.size, product.price));
+              return (
+                <article
+                  class="shop-card"
+                  data-product-card
+                  data-name={product.name}
+                  data-price={parsePrice(product.price)}
+                  data-category={primaryCategory(product.category)}
+                  data-order={i}
+                >
+                  <div
+                    class:list={[
+                      'product-visual',
+                      'shop-card-visual',
+                      `product-visual--${product.overlay}`,
+                    ]}
+                    style={`--product-bg: ${product.background};`}
+                  >
+                    <ProductArt variant={product.variant} labelLines={product.labelLines} />
+                    <span class="product-number" aria-hidden="true">{product.index}</span>
+                    {product.badge && (
+                      <span class="product-badge">
+                        <Sparkles size={13} stroke-width={1.7} aria-hidden="true" />
+                        {product.badge}
+                      </span>
+                    )}
+                  </div>
+
+                  <div class="shop-card-body">
+                    <p class="product-category">{product.category}</p>
+                    <h2 class="shop-card-name">
+                      <a class="shop-card-link" href={`/catalogo/${product.id}/`}>
+                        {product.name}
+                      </a>
+                    </h2>
+                    <p class="shop-card-claim">{product.claim}</p>
+                    <p class="shop-card-desc">{product.description}</p>
+                    <ul class="product-notes-list shop-card-notes" aria-label="Ingredientes clave">
+                      {product.ingredients.map((ingredient) => (
+                        <li>{ingredient}</li>
+                      ))}
+                    </ul>
+
+                    <div class="shop-card-bottom">
+                      <div class="product-price shop-card-price">
+                        <strong>{product.price}</strong>
+                        <span>{product.size}</span>
+                      </div>
+                      <a
+                        class="btn shop-card-cta"
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Pedir ${product.name} por WhatsApp`}
+                      >
+                        <WhatsAppIcon size={17} />
+                        Pedir por WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })
+          }
+        </div>
+
+        <div class="catalog-empty" data-catalog-empty hidden>
+          <span class="catalog-empty-icon" aria-hidden="true">
+            <Search size={22} stroke-width={1.6} />
+          </span>
+          <h2 class="catalog-empty-title">Sin resultados</h2>
+          <p>
+            No encontramos productos con esos filtros. Prueba con otro nombre, elige otra categoría
+            o límpialos para ver todo el catálogo.
+          </p>
+          <button class="btn btn-dark" type="button" data-catalog-reset>
+            <RotateCcw size={15} stroke-width={1.8} aria-hidden="true" />
+            Limpiar filtros
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

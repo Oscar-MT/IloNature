@@ -1,0 +1,191 @@
+---
+const coast =
+  'M 548 -20 C 530 42 506 88 462 130 C 420 170 402 208 438 246 C 472 282 546 282 588 316 C 614 338 612 364 586 378 C 566 389 552 398 566 422 C 582 448 574 482 548 512 C 522 544 512 584 512 640 L 780 640 L 780 -20 Z';
+
+const horizontalStreets = Array.from({ length: 13 }, (_, i) => {
+  const y = 150 + i * 34;
+  return { x1: 380, y1: y, x2: 790, y2: y - 70 };
+});
+
+const verticalStreets = Array.from({ length: 11 }, (_, i) => {
+  const x = 430 + i * 32;
+  return { x1: x, y1: -20, x2: x + 88, y2: 650 };
+});
+---
+
+<svg
+  class="map-art"
+  viewBox="0 0 760 620"
+  role="img"
+  aria-labelledby="map-title map-desc"
+  preserveAspectRatio="xMidYMid slice"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="map-title">Mapa ilustrado de Ilo, Moquegua</title>
+  <desc id="map-desc">
+    Mapa del puerto de Ilo frente al Océano Pacífico. Un pin marca la ubicación del taller de
+    Ilo Nature en la costa.
+  </desc>
+
+  <defs>
+    <linearGradient id="map-ocean" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#245955"></stop>
+      <stop offset="0.55" stop-color="#173F3E"></stop>
+      <stop offset="1" stop-color="#0D2E2E"></stop>
+    </linearGradient>
+    <linearGradient id="map-land" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#EFE0C5"></stop>
+      <stop offset="0.5" stop-color="#DDC5A0"></stop>
+      <stop offset="1" stop-color="#C9AD85"></stop>
+    </linearGradient>
+    <linearGradient id="map-land-glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FBF2E2" stop-opacity="0.42"></stop>
+      <stop offset="0.22" stop-color="#FBF2E2" stop-opacity="0"></stop>
+    </linearGradient>
+    <pattern id="map-grid" width="46" height="46" patternUnits="userSpaceOnUse">
+      <path d="M46 0H0V46" stroke="#FBF5E8" stroke-opacity="0.075" fill="none" stroke-width="1"></path>
+    </pattern>
+    <clipPath id="map-land-clip">
+      <path d={coast}></path>
+    </clipPath>
+    <radialGradient id="pin-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F2A37D" stop-opacity="0.45"></stop>
+      <stop offset="1" stop-color="#F2A37D" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+
+  <!-- Océano -->
+  <rect width="760" height="620" fill="url(#map-ocean)"></rect>
+  <rect width="760" height="620" fill="url(#map-grid)"></rect>
+
+  <!-- Líneas de corriente -->
+  <g fill="none" stroke="#FBF5E8" stroke-linecap="round">
+    <path d="M-20 545 C 90 475 180 595 300 525 S 470 475 560 525 S 690 565 790 505" stroke-opacity="0.12" stroke-width="1.4"></path>
+    <path d="M-20 582 C 100 512 190 628 310 558 S 470 512 560 562 S 690 602 790 542" stroke-opacity="0.07" stroke-width="1.4"></path>
+    <path d="M-20 225 C 80 175 160 245 250 205 S 380 150 456 192" stroke-opacity="0.1" stroke-width="1.4"></path>
+    <path d="M50 430 C 96 398 150 410 178 372" stroke-opacity="0.16" stroke-width="1.6"></path>
+    <path d="M74 450 C 112 424 152 432 176 402" stroke-opacity="0.1" stroke-width="1.4"></path>
+  </g>
+
+  <!-- Rosa de los vientos -->
+  <g transform="translate(86 96)" aria-hidden="true">
+    <circle r="39" fill="rgba(8,35,33,0.28)" stroke="#FBF5E8" stroke-opacity="0.3"></circle>
+    <circle r="30" fill="none" stroke="#FBF5E8" stroke-opacity="0.14"></circle>
+    <path d="M0 -29 L8 0 L0 0 Z" fill="#F3C69D"></path>
+    <path d="M0 -29 L-8 0 L0 0 Z" fill="#FBF5E8" fill-opacity="0.88"></path>
+    <path d="M0 29 L8 0 L0 0 Z" fill="#FBF5E8" fill-opacity="0.28"></path>
+    <path d="M0 29 L-8 0 L0 0 Z" fill="#FBF5E8" fill-opacity="0.48"></path>
+    <path d="M-29 0 L0 6 L0 0 Z M29 0 L0 6 L0 0 Z" fill="#FBF5E8" fill-opacity="0.24"></path>
+    <text x="0" y="-47" text-anchor="middle" fill="#FBF5E8" fill-opacity="0.72" font-size="9.5" font-weight="700" letter-spacing="1.6">N</text>
+  </g>
+
+  <!-- Barcos -->
+  <g fill="#FBF5E8" aria-hidden="true">
+    <g opacity="0.7" transform="translate(302 352) rotate(-6)">
+      <path d="M-17 6 H17 L11 14 H-11 Z"></path>
+      <path d="M0 4 V-25 L14 4 Z" opacity="0.88"></path>
+      <path d="M-3 4 V-18 L-14 4 Z" opacity="0.55"></path>
+    </g>
+    <g opacity="0.52" transform="translate(218 262) rotate(8) scale(0.76)">
+      <path d="M-17 6 H17 L11 14 H-11 Z"></path>
+      <path d="M0 4 V-25 L14 4 Z"></path>
+      <path d="M-3 4 V-18 L-14 4 Z" opacity="0.6"></path>
+    </g>
+    <g opacity="0.45" transform="translate(360 486) rotate(-4) scale(0.62)">
+      <path d="M-17 6 H17 L11 14 H-11 Z"></path>
+      <path d="M0 4 V-25 L14 4 Z"></path>
+    </g>
+  </g>
+
+  <!-- Etiquetas del océano -->
+  <g fill="#FBF5E8" font-family="'Manrope Variable', Arial, sans-serif" font-weight="600">
+    <text x="52" y="208" font-size="10.5" letter-spacing="3.4" opacity="0.62" transform="rotate(-7 52 208)">OCÉANO PACÍFICO</text>
+    <text x="28" y="34" font-size="9.5" letter-spacing="1.6" opacity="0.48">17°38′ S</text>
+    <text x="732" y="34" font-size="9.5" letter-spacing="1.6" opacity="0.48" text-anchor="end">71°20′ O</text>
+  </g>
+
+  <!-- Tierra -->
+  <path d={coast} fill="rgba(7,29,28,0.45)" transform="translate(-12 0)"></path>
+  <path d={coast} fill="url(#map-land)"></path>
+  <g clip-path="url(#map-land-clip)">
+    <rect x="380" y="0" width="400" height="620" fill="url(#map-land-glow)"></rect>
+
+    <!-- Manzanas y calles -->
+    <g fill="none" stroke="#8A7256" stroke-opacity="0.34" stroke-width="1.15">
+      {horizontalStreets.map((s) => <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} />)}
+      {verticalStreets.map((s) => <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} />)}
+    </g>
+    <g fill="none">
+      <path d="M 392 470 L 780 394" stroke="#FBF4E6" stroke-opacity="0.55" stroke-width="4"></path>
+      <path d="M 610 -20 L 704 650" stroke="#FBF4E6" stroke-opacity="0.5" stroke-width="4"></path>
+      <path d="M 530 180 C 560 260 680 288 780 300" stroke="#FBF4E6" stroke-opacity="0.32" stroke-width="2.4"></path>
+    </g>
+
+    <!-- Zonas verdes -->
+    <g opacity="0.72">
+      <path d="M 606 414 L 648 407 L 670 432 L 644 458 L 604 448 Z" fill="#7F8E59"></path>
+      <path d="M 694 262 L 740 254 L 764 280 L 742 304 L 696 292 Z" fill="#8A9763" opacity="0.75"></path>
+      <circle cx="524" cy="150" r="26" fill="#7C8A57" opacity="0.6"></circle>
+    </g>
+
+    <!-- Relieve -->
+    <g fill="none" stroke="#7C654A" stroke-opacity="0.22" stroke-width="1.3">
+      <path d="M 660 40 C 690 62 704 88 760 104"></path>
+      <path d="M 632 66 C 670 92 690 118 754 136"></path>
+      <path d="M 706 150 C 724 172 722 200 762 218"></path>
+    </g>
+  </g>
+
+  <!-- Borde costero -->
+  <path
+    d="M 548 -20 C 530 42 506 88 462 130 C 420 170 402 208 438 246 C 472 282 546 282 588 316 C 614 338 612 364 586 378 C 566 389 552 398 566 422 C 582 448 574 482 548 512 C 522 544 512 584 512 640"
+    fill="none"
+    stroke="#FBF5E8"
+    stroke-opacity="0.62"
+    stroke-width="2"></path>
+
+  <!-- Nombre de la ciudad -->
+  <g font-family="'Fraunces Variable', Georgia, serif" fill="#3E3327">
+    <text x="646" y="514" text-anchor="middle" font-size="40" font-weight="450" letter-spacing="5" opacity="0.86">ILO</text>
+    <text
+      x="646"
+      y="537"
+      text-anchor="middle"
+      font-family="'Manrope Variable', Arial, sans-serif"
+      font-size="9"
+      font-weight="700"
+      letter-spacing="2.8"
+      opacity="0.66">MOQUEGUA · PERÚ</text>
+  </g>
+
+  <!-- Pin del taller -->
+  <g>
+    <circle cx="570" cy="352" r="84" fill="url(#pin-halo)"></circle>
+    <circle class="map-pulse map-pulse--one" cx="570" cy="354" r="36" fill="none" stroke="#F4C39E" stroke-opacity="0.55" stroke-width="1.4"></circle>
+    <circle class="map-pulse map-pulse--two" cx="570" cy="354" r="36" fill="none" stroke="#F4C39E" stroke-opacity="0.4" stroke-width="1.4"></circle>
+    <ellipse cx="570" cy="408" rx="20" ry="6" fill="#2A1B12" opacity="0.28"></ellipse>
+    <path
+      d="M570 311 C 549 311 533 327 533 348 C 533 375 570 409 570 409 C 570 409 607 375 607 348 C 607 327 591 311 570 311 Z"
+      fill="#DD7A52"
+      stroke="#FBF5E8"
+      stroke-width="2.6"></path>
+    <circle cx="570" cy="347" r="15" fill="#FBF5E8"></circle>
+    <path d="M562 351 a8 8 0 0 1 16 0 Z" fill="#173C33"></path>
+    <path d="M563 355.5 c2.4 0 2.4-1.5 4.6-1.5 s2.2 1.5 4.6 1.5 2.2-1.5 4.2-1.5" fill="none" stroke="#173C33" stroke-width="1.6" stroke-linecap="round"></path>
+  </g>
+
+  <!-- Etiqueta del taller -->
+  <g>
+    <path d="M 592 340 H 614" stroke="#FBF5E8" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round"></path>
+    <rect x="612" y="322" width="124" height="35" rx="17.5" fill="#FBF5E8"></rect>
+    <text
+      x="674"
+      y="343.5"
+      text-anchor="middle"
+      font-family="'Manrope Variable', Arial, sans-serif"
+      font-size="11"
+      font-weight="700"
+      fill="#14332B"
+      letter-spacing="0.2">Taller Ilo Nature</text>
+  </g>
+</svg>

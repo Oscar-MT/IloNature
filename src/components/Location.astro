@@ -1,0 +1,103 @@
+---
+import { ArrowUpRight, Clock, Mail, MapPin, Navigation, Store, Truck } from '@lucide/astro';
+import MapArt from './MapArt.astro';
+import { contact } from '../data/products';
+---
+
+<section id="ubicacion" class="location section" aria-labelledby="location-title">
+  <div class="container location-grid">
+    <div class="location-copy">
+      <p class="eyebrow eyebrow--light reveal">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        Ubicación
+      </p>
+
+      <h2 id="location-title" class="section-title section-title--light reveal">
+        Del puerto de <em>Ilo</em>, para donde estés.
+      </h2>
+
+      <p class="location-lead reveal">
+        Nuestro taller-tienda queda en el corazón de Ilo, a pocos minutos del Malecón Costero.
+        Ahí formulamos, envasamos y despachamos cada pedido con calma.
+      </p>
+
+      <ul class="location-list reveal">
+        <li>
+          <span class="location-icon" aria-hidden="true"><MapPin size={20} stroke-width={1.7} /></span>
+          <div>
+            <span class="location-label">Taller & tienda</span>
+            <p>{contact.address}</p>
+          </div>
+        </li>
+        <li>
+          <span class="location-icon" aria-hidden="true"><Clock size={20} stroke-width={1.7} /></span>
+          <div>
+            <span class="location-label">Horario de atención</span>
+            <p>Lun a vie · 9:00 – 18:00 <span class="dot" aria-hidden="true">·</span> Sáb · 10:00 – 14:00</p>
+          </div>
+        </li>
+        <li>
+          <span class="location-icon" aria-hidden="true"><Truck size={20} stroke-width={1.7} /></span>
+          <div>
+            <span class="location-label">Envíos</span>
+            <p>Delivery en Ilo y envíos a todo el Perú.</p>
+          </div>
+        </li>
+        <li>
+          <span class="location-icon" aria-hidden="true"><Mail size={20} stroke-width={1.7} /></span>
+          <div>
+            <span class="location-label">Pedidos y consultas</span>
+            <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="location-actions reveal">
+        <a
+          class="btn btn-light"
+          href={contact.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Abrir en Google Maps
+          <ArrowUpRight size={17} stroke-width={1.8} aria-hidden="true" />
+        </a>
+        <a class="btn btn-ghost-light" href={`mailto:${contact.email}`}>
+          Escríbenos
+          <Mail size={17} stroke-width={1.8} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+
+    <div class="location-visual reveal">
+      <div class="map-frame">
+        <MapArt />
+        <div class="map-card">
+          <span class="map-card-icon" aria-hidden="true">
+            <MapPin size={20} stroke-width={1.8} />
+          </span>
+          <div>
+            <span class="map-card-label">Estamos aquí</span>
+            <strong>Ilo, Moquegua — Perú</strong>
+            <span class="map-card-coords">17°38′56″ S · 71°20′56″ O</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="location-chips" aria-label="Datos útiles de ubicación">
+        <li>
+          <Store size={16} stroke-width={1.7} aria-hidden="true" />
+          <span>Tienda-taller en el centro de Ilo</span>
+        </li>
+        <li>
+          <Navigation size={16} stroke-width={1.7} aria-hidden="true" />
+          <span>A 8 min del Malecón Costero</span>
+        </li>
+        <li>
+          <Truck size={16} stroke-width={1.7} aria-hidden="true" />
+          <span>Delivery local en el día</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

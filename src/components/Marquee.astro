@@ -1,0 +1,32 @@
+---
+import { Sun } from '@lucide/astro';
+
+const baseItems = [
+  'Olivo del sur',
+  'Sal marina de Ilo',
+  'Algarrobo',
+  'Muña andina',
+  'Caléndula',
+  'Coco',
+  'Hecho a mano',
+  'Lotes pequeños',
+];
+const items = [...baseItems, ...baseItems];
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {
+      [0, 1].map(() => (
+        <div class="marquee-group">
+          {items.map((item) => (
+            <span class="marquee-item">
+              <Sun size={15} stroke-width={1.6} />
+              {item}
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>

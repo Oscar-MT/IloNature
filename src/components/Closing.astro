@@ -1,0 +1,53 @@
+---
+import { Mail, MapPin } from '@lucide/astro';
+import { contact } from '../data/products';
+
+const subject = encodeURIComponent('Pedido Ilo Nature');
+const body = encodeURIComponent(
+  'Hola, equipo Ilo Nature:\n\nQuisiera hacer un pedido. ¿Me ayudan a elegir y coordinar el envío?\n\n¡Gracias!'
+);
+const orderHref = `mailto:${contact.email}?subject=${subject}&body=${body}`;
+---
+
+<section id="contacto" class="closing" aria-labelledby="closing-title">
+  <div class="closing-orb" aria-hidden="true"></div>
+  <svg class="closing-waves" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 84 C 180 30 360 122 540 78 S 900 28 1080 78 S 1320 112 1440 66 V140 H0Z" fill="#FBF5E8" fill-opacity="0.07"></path>
+    <path d="M0 108 C 200 62 380 136 580 98 S 920 58 1120 98 S 1340 124 1440 92 V140 H0Z" fill="#FBF5E8" fill-opacity="0.08"></path>
+  </svg>
+
+  <div class="container closing-inner">
+    <p class="eyebrow eyebrow--light closing-eyebrow reveal">
+      <span class="eyebrow-line" aria-hidden="true"></span>
+      Hagamos tu pedido
+    </p>
+
+    <h2 id="closing-title" class="closing-title reveal">
+      Lleva un pedazo <em>del sur</em> contigo.
+    </h2>
+
+    <p class="closing-lead reveal">
+      Escríbenos y armamos tu pedido con calma. Hacemos envíos a todo el Perú y delivery en Ilo.
+    </p>
+
+    <div class="closing-actions reveal">
+      <a class="btn btn-light btn-lg" href={orderHref}>
+        Hacer mi pedido
+        <Mail size={18} stroke-width={1.8} aria-hidden="true" />
+      </a>
+      <a
+        class="btn btn-ghost-light btn-lg"
+        href={contact.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Visítanos en Ilo
+        <MapPin size={18} stroke-width={1.8} aria-hidden="true" />
+      </a>
+    </div>
+
+    <p class="closing-note reveal">
+      Respondemos de lunes a sábado · <a href={`mailto:${contact.email}`}>{contact.email}</a>
+    </p>
+  </div>
+</section>

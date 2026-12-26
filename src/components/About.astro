@@ -1,0 +1,115 @@
+---
+import { FlaskConical, Leaf, MapPin, Recycle } from '@lucide/astro';
+import BrandMark from './BrandMark.astro';
+---
+
+<section id="nosotros" class="about section" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <div class="about-visual reveal">
+      <figure class="about-main">
+        <img
+          src="/images/ilo-puerto.webp"
+          alt="Vista aérea del puerto de Ilo, con sus embarcaciones y el malecón frente al Pacífico."
+          width="1200"
+          height="675"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption class="about-location">
+          <MapPin size={14} stroke-width={1.9} aria-hidden="true" />
+          Ilo, Moquegua
+        </figcaption>
+      </figure>
+
+      <figure class="about-mini">
+        <img
+          src="/images/olivo-aceite.webp"
+          alt="Botella de vidrio con aceite de oliva junto a aceitunas verdes y negras y una rama de olivo."
+          width="1100"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          <span>Oliva del sur</span>
+          <span>Prensada en frío</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="about-copy">
+      <p class="eyebrow reveal">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        Nuestra esencia
+      </p>
+
+      <h2 id="about-title" class="section-title reveal">
+        Donde el desierto <em>se encuentra</em> con el mar.
+      </h2>
+
+      <p class="about-lead reveal">
+        Ilo Nature nace en la costa de Moquegua, entre el azul del Pacífico y los olivares
+        centenarios que dan sombra al desierto.
+      </p>
+
+      <p class="about-text reveal">
+        De ahí tomamos lo esencial: aceituna, sal marina, algarrobo y plantas que aprendieron a
+        florecer con poca agua. El resto es calma: fórmulas cortas, ingredientes nobles y lotes
+        pequeños hechos a mano, sin siliconas, parabenos ni promesas imposibles.
+      </p>
+
+      <ul class="about-pillars reveal">
+        <li class="pillar">
+          <span class="pillar-icon" aria-hidden="true">
+            <Leaf size={21} stroke-width={1.6} />
+          </span>
+          <div>
+            <h3>Botánica honesta</h3>
+            <p>Ingredientes de origen natural, trazables y elegidos por lo que hacen, no por lo que prometen.</p>
+          </div>
+        </li>
+        <li class="pillar">
+          <span class="pillar-icon" aria-hidden="true">
+            <FlaskConical size={21} stroke-width={1.6} />
+          </span>
+          <div>
+            <h3>Hecho a mano, sin prisa</h3>
+            <p>Producimos en lotes pequeños para cuidar cada textura, cada aroma y cada detalle.</p>
+          </div>
+        </li>
+        <li class="pillar">
+          <span class="pillar-icon" aria-hidden="true">
+            <Recycle size={21} stroke-width={1.6} />
+          </span>
+          <div>
+            <h3>Cuidado circular</h3>
+            <p>Vidrio, papel y cartón: envases pensados para volver a la tierra o quedarse contigo.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="about-signature reveal">
+        <BrandMark size={36} class="about-signature-mark" />
+        <p>
+          <strong>Ilo Nature</strong>
+          <span>Taller botánico del sur</span>
+        </p>
+      </div>
+
+      <dl class="about-stats reveal">
+        <div>
+          <dt>Fórmulas de autor</dt>
+          <dd>06</dd>
+        </div>
+        <div>
+          <dt>Hecho a mano</dt>
+          <dd>100%</dd>
+        </div>
+        <div>
+          <dt>Pruebas en animales</dt>
+          <dd>0</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

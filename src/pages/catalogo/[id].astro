@@ -1,0 +1,215 @@
+---
+import {
+  ArrowLeft,
+  Check,
+  CookingPot,
+  FlaskConical,
+  Leaf,
+  PackageCheck,
+  Sparkles,
+  Truck,
+} from '@lucide/astro';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ProductArt from '../../components/ProductArt.astro';
+import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
+import { products, whatsappLink, type Product } from '../../data/products';
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { id: product.id },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+
+const orderHref = whatsappLink(
+  `Hola, Ilo Nature. Quisiera pedir: ${product.name} (${product.size}) — ${product.price}. ¿Me confirman disponibilidad y envío?`
+);
+const inStock = product.stock > 0;
+const stockLabel = `${product.stock} ${product.stock === 1 ? 'unidad disponible' : 'unidades disponibles'} en stock`;
+const backHref = '/catalogo/';
+---
+
+<Layout
+  title={`${product.name} — ${product.price} | Ilo Nature`}
+  description={product.description}
+>
+  <Header home="/" current="catalogo" solid />
+  <main id="contenido" class="catalog-page product-page">
+    <div class="container">
+      <nav class="product-crumb" aria-label="Miga de pan">
+        <a href={backHref}>
+          <ArrowLeft size={15} stroke-width={1.9} aria-hidden="true" />
+          Catálogo
+        </a>
+        <span class="product-crumb-sep" aria-hidden="true">/</span>
+        <span class="product-crumb-current" aria-current="page">{product.name}</span>
+      </nav>
+
+      <article class="product-detail" aria-labelledby="product-title">
+        <div class="product-detail-card reveal">
+          <div
+            class:list={[
+              'product-visual',
+              'detail-visual',
+              `product-visual--${product.overlay}`,
+            ]}
+            style={`--product-bg: ${product.background};`}
+          >
+            <ProductArt variant={product.variant} labelLines={product.labelLines} />
+            <span class="product-number" aria-hidden="true">{product.index}</span>
+            {product.badge && (
+              <span class="product-badge">
+                <Sparkles size={13} stroke-width={1.7} aria-hidden="true" />
+                {product.badge}
+              </span>
+            )}
+          </div>
+
+          <div class="detail-info">
+            <p class="product-category">{product.category}</p>
+            <h1 id="product-title" class="detail-name">{product.name}</h1>
+            <p class="detail-claim">{product.claim}</p>
+            <p class="detail-desc">{product.description}</p>
+
+            <div class="detail-notes">
+              <span class="product-notes-label">Ingredientes clave</span>
+              <ul class="product-notes-list">
+                {product.ingredients.map((ingredient) => <li>{ingredient}</li>)}
+              </ul>
+            </div>
+
+            <div class="detail-buy">
+              <div class="detail-price-row">
+                <div class="product-price detail-price">
+                  <strong>{product.price}</strong>
+                  <span>{product.size}</span>
+                </div>
+                <p class:list={['detail-stock', { 'is-out': !inStock }]}>
+                  <span class="detail-stock-dot" aria-hidden="true"></span>
+                  {inStock ? stockLabel : 'Agotado por ahora'}
+                </p>
+              </div>
+
+              <div class="detail-actions">
+                <a
+                  class="btn shop-card-cta detail-wa"
+                  href={orderHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Pedir ${product.name} por WhatsApp`}
+                >
+                  <WhatsAppIcon size={18} />
+                  Pedir por WhatsApp
+                </a>
+                <a class="btn detail-back" href={backHref}>
+                  <ArrowLeft size={16} stroke-width={1.9} aria-hidden="true" />
+                  Volver al catálogo
+                </a>
+              </div>
+
+              <p class="detail-ship">
+                <Truck size={16} stroke-width={1.8} aria-hidden="true" />
+                Envíos a Ilo y a todo el Perú · Hecho a mano en lotes pequeños
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-sections">
+          <section class="detail-prep reveal" aria-labelledby="prep-title">
+            <p class="eyebrow">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              Elaboración artesanal
+            </p>
+            <h2 id="prep-title" class="detail-section-title">
+              Cómo se <em>prepara.</em>
+            </h2>
+            <p class="detail-summary">{product.preparation.summary}</p>
+            <p class="detail-batch">
+              <PackageCheck size={16} stroke-width={1.8} aria-hidden="true" />
+              <span>{product.preparation.batch}</span>
+            </p>
+
+            <ol class="prep-steps">
+              {
+                product.preparation.steps.map((step, i) => (
+                  <li class="prep-step">
+                    <span class="prep-step-num" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <div class="prep-step-body">
+                      <h3 class="prep-step-title">{step.title}</h3>
+                      <p class="prep-step-detail">{step.detail}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+          </section>
+
+          <aside class="detail-needs reveal" aria-labelledby="needs-title">
+            <p class="eyebrow eyebrow--light">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              Para el taller
+            </p>
+            <h2 id="needs-title" class="detail-section-title detail-section-title--light">
+              Qué se necesita <em>para prepararlo.</em>
+            </h2>
+            <p class="detail-needs-lead">
+              Todo lo que entra en la mezcla y lo que conviene tener a mano para preparar un lote
+              de ejemplo como los nuestros.
+            </p>
+
+            <div class="needs-group">
+              <h3 class="needs-title">
+                <FlaskConical size={17} stroke-width={1.8} aria-hidden="true" />
+                Ingredientes
+              </h3>
+              <ul class="needs-list needs-list--ingredients">
+                {
+                  product.needs.ingredients.map((item) => (
+                    <li>
+                      <Leaf size={14} stroke-width={1.8} aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+
+            <div class="needs-group">
+              <h3 class="needs-title">
+                <CookingPot size={17} stroke-width={1.8} aria-hidden="true" />
+                Materiales y utensilios
+              </h3>
+              <ul class="needs-list needs-list--tools">
+                {
+                  product.needs.materials.map((item) => (
+                    <li>
+                      <Check size={14} stroke-width={2.2} aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+
+            <p class="needs-note">
+              Receta y cantidades de ejemplo para un lote artesanal pequeño: ajústalas a tu taller
+              antes de producir.
+            </p>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </main>
+  <Footer home="/" />
+</Layout>

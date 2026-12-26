@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import CatalogList from '../components/CatalogList.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Catálogo — Ilo Nature | Cosmética natural en Ilo, Moquegua"
+  description="Catálogo completo de Ilo Nature: bálsamos, jabones, aceites, cremas y brumas naturales hechos a mano en Ilo. Precios en soles y pedidos por WhatsApp."
+>
+  <Header home="/" current="catalogo" solid />
+  <main id="contenido" class="catalog-page">
+    <CatalogList />
+  </main>
+  <Footer home="/" />
+</Layout>

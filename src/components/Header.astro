@@ -1,0 +1,87 @@
+---
+import { ArrowUpRight, Menu, X } from '@lucide/astro';
+import BrandMark from './BrandMark.astro';
+import { contact } from '../data/products';
+
+interface Props {
+  /** Prefijo de los enlaces internos: '' en la portada, '/' en páginas como /catalogo/. */
+  home?: string;
+  current?: 'inicio' | 'esencia' | 'ubicacion' | 'catalogo';
+  solid?: boolean;
+}
+
+const { home = '', current, solid = false } = Astro.props;
+
+const links = [
+  { href: `${home}#portada`, label: 'Inicio', key: 'inicio' },
+  { href: `${home}#nosotros`, label: 'Esencia', key: 'esencia' },
+  { href: `${home}#ubicacion`, label: 'Ubicación', key: 'ubicacion' },
+  { href: '/catalogo/', label: 'Catálogo', key: 'catalogo' },
+];
+---
+
+<header class:list={['site-header', { 'site-header--solid': solid }]} data-header>
+  <div class="container header-inner">
+    <a href={`${home}#portada`} class="brand" aria-label="Ilo Nature — Volver al inicio">
+      <BrandMark size={40} class="brand-mark" />
+      <span class="brand-word">ilo <em>nature</em></span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Navegación principal">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class="nav-link"
+            aria-current={current === link.key ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-actions">
+      <a href={`${home}#contacto`} class="header-cta">
+        Hablemos
+        <ArrowUpRight size={15} stroke-width={1.8} aria-hidden="true" />
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Abrir menú de navegación"
+      >
+        <Menu class="icon-open" size={24} stroke-width={1.7} aria-hidden="true" />
+        <X class="icon-close" size={24} stroke-width={1.7} aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu aria-hidden="true">
+  <nav class="mobile-nav" aria-label="Navegación móvil">
+    {
+      links.map((link, i) => (
+        <a
+          href={link.href}
+          class="mobile-link"
+          data-menu-link
+          aria-current={current === link.key ? 'page' : undefined}
+        >
+          <span class="mobile-num">0{i + 1}</span>
+          <span>{link.label}</span>
+        </a>
+      ))
+    }
+  </nav>
+  <div class="mobile-menu-footer">
+    <p>Cosmética natural hecha a mano en Ilo, Moquegua.</p>
+    <div class="mobile-menu-contact">
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      <a href={contact.instagram} target="_blank" rel="noopener noreferrer">{contact.instagramHandle}</a>
+    </div>
+  </div>
+</div>

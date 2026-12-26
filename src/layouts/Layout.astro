@@ -1,0 +1,72 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Ilo Nature — Cosmética natural del sur | Ilo, Moquegua',
+  description = 'Cosmética natural hecha a mano en Ilo, Moquegua. Bálsamos, jabones, aceites y brumas con olivo, sal marina y botánica del desierto.',
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://ilonature.pe');
+const canonicalURL = new URL(Astro.url.pathname, site);
+const ogImage = new URL('/og.jpg', site);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Ilo Nature" />
+    <meta name="theme-color" content="#14332B" />
+    <meta name="color-scheme" content="light" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="Ilo Nature" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Atardecer frente al Pacífico en Ilo, Moquegua" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Atardecer frente al Pacífico en Ilo, Moquegua" />
+
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero-atardecer.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <slot />
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

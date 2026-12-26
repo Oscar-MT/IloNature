@@ -1,0 +1,25 @@
+{
+  "name": "ilo-nature",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web de Ilo Nature: cosmética natural hecha a mano en Ilo, Moquegua.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^6.0.0",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@lucide/astro": "^1.96.0",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3"
+  }
+}
