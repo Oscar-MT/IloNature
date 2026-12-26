@@ -63,7 +63,9 @@ const backHref = '/catalogo/';
             ]}
             style={`--product-bg: ${product.background};`}
           >
-            <ProductArt variant={product.variant} labelLines={product.labelLines} />
+            {product.img2 && (
+              <img class="product-photo" src={product.img2} alt={product.name} />
+            )}
             <span class="product-number" aria-hidden="true">{product.index}</span>
             {product.badge && (
               <span class="product-badge">

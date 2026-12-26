@@ -38,6 +38,8 @@ export interface Product {
   background: string;
   /** Color de los elementos superpuestos sobre el panel visual. */
   overlay: 'light' | 'dark';
+  img?: string;
+  img2?: string;
   /** Unidades disponibles en stock (dato de ejemplo). */
   stock: number;
   /** Cómo se prepara el producto. */
@@ -64,6 +66,8 @@ export const products: Product[] = [
     badge: 'Favorito',
     background: 'linear-gradient(155deg, #E0A17C 0%, #CC8059 58%, #B96A47 100%)',
     overlay: 'dark',
+    img2: '/images/balsamo-olivo.webp',
+    img: '/images/balsamo-olivo.webp',
     stock: 14,
     preparation: {
       summary:
@@ -119,7 +123,7 @@ export const products: Product[] = [
   {
     id: 'jabon-de-sal-marina',
     index: '02',
-    name: 'Jabón de Sal Marina',
+    name: 'Sal Marina',
     shortName: 'Sal marina',
     category: 'Cuerpo · Baño',
     labelLines: ['SAL', 'MARINA'],
@@ -133,6 +137,8 @@ export const products: Product[] = [
     badge: 'Nuevo',
     background: 'linear-gradient(155deg, #2A6260 0%, #1B4C4B 55%, #113A3B 100%)',
     overlay: 'light',
+    img2: '/images/sal-marina.png',
+    img: '/images/sal-marina.png',
     stock: 9,
     preparation: {
       summary:
@@ -204,6 +210,8 @@ export const products: Product[] = [
     variant: 'oil',
     background: 'linear-gradient(155deg, #8B9560 0%, #687646 55%, #4A5932 100%)',
     overlay: 'light',
+    img2: '/images/aceite-olivo.webp',
+    img: '/images/aceite-olivo.webp',
     stock: 6,
     preparation: {
       summary:
@@ -267,6 +275,8 @@ export const products: Product[] = [
     variant: 'handcream',
     background: 'linear-gradient(155deg, #DCA97B 0%, #C18A5E 55%, #A66D47 100%)',
     overlay: 'dark',
+    img2: '/images/crema-manos.png',
+    img: '/images/crema-manos.png',
     stock: 11,
     preparation: {
       summary:
@@ -323,7 +333,7 @@ export const products: Product[] = [
     },
   },
   {
-    id: 'bruma-facial-de-muna',
+    id: 'Baño de florecimiento',
     index: '05',
     name: 'Bruma Facial de Muña',
     shortName: 'Muña',
@@ -338,6 +348,8 @@ export const products: Product[] = [
     variant: 'mist',
     background: 'linear-gradient(155deg, #D5DEC9 0%, #B9C7AD 55%, #9FB192 100%)',
     overlay: 'dark',
+    img2: '/images/bruma-muna.png',
+    img: '/images/bruma-muna.png',
     stock: 18,
     preparation: {
       summary:
@@ -406,6 +418,8 @@ export const products: Product[] = [
     variant: 'scrub',
     background: 'linear-gradient(155deg, #E3B29B 0%, #D2937B 55%, #BE7A63 100%)',
     overlay: 'dark',
+    img2: '/images/balsamo-olivo.webp',
+    img: '/images/balsamo-olivo.webp',
     stock: 7,
     preparation: {
       summary:

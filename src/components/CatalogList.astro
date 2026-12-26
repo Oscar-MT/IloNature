@@ -166,7 +166,9 @@ const helpHref = whatsappLink(
                     ]}
                     style={`--product-bg: ${product.background};`}
                   >
-                    <ProductArt variant={product.variant} labelLines={product.labelLines} />
+                    {product.img && (
+                      <img class="product-photo" src={product.img} alt={product.name} loading="lazy" />
+                    )}
                     <span class="product-number" aria-hidden="true">{product.index}</span>
                     {product.badge && (
                       <span class="product-badge">
